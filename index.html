@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Propose Day 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(to bottom,#ff758c,#ff7eb3);
+  transition:background 1s;
+}
+
+.card{
+  background:rgba(255,255,255,0.25);
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  color:#fff;
+}
+
+button{
+  width:85%;
+  margin:8px auto;
+  padding:12px;
+  font-size:16px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  background:#fff;
+  color:#ff4b6e;
+  transition:0.3s;
+}
+button:hover{
+  background:#ff4b6e;
+  color:#fff;
+}
+
+#message{
+  margin-top:15px;
+  font-size:18px;
+}
+
+/* highlight */
+.highlight{
+  animation:pulse 1s infinite;
+  box-shadow:0 0 20px #ff4b6e;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* Think page */
+#thinkPage{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+.thinkBox{
+  background:#fff;
+  color:#ff4b6e;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+}
+
+/* Final page */
+#finalPage{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+  color:#fff;
+}
+.finalBox{
+  background:rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+}
+
+.darkAll{
+  background:rgba(0,0,0,0.95)!important;
+}
+
+#threatText{
+  display:none;
+  margin-bottom:10px;
+}
+
+/* rain animation */
+.rain{
+  position:fixed;
+  top:-40px;
+  font-size:24px;
+  animation:fall 4s linear;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic">
+  <source src="music/mus.m4a" type="audio/mp4">
+</audio>
+
+<div class="card">
+  <h1>Happy Propose Day 💖</h1>
+  <p>Hey <b>Rishita</b> 🌸</p>
+
+  <!-- BUTTON ORDER -->
+  <button onclick="playMusic(); openHeart()"
+        ontouchstart="playMusic(); openHeart()">
+💌 Open My Heart
+</button>
+  
+  <button onclick="whyLove()">😊 Why I Love You</button>
+  <button onclick="openThink()">😜 Think Again</button>
+  <button id="yesBtn" onclick="openFinal()">💖 Say Yes</button>
+
+  <div id="message"></div>
+</div>
+
+<!-- Think Again Sub Page -->
+<div id="thinkPage">
+  <div class="thinkBox">
+    <p>You have thinked a lot…</p>
+    <p><b>I’m perfect for you 💖</b></p>
+    <button onclick="backFromThink()">I will say yes now 💍</button>
+  </div>
+</div>
+
+<!-- Final Proposal Page -->
+<div id="finalPage">
+  <div class="finalBox" id="finalBox">
+    <p style="font-size:40px">💍</p>
+    <p style="font-size:22px">Will you be mine forever?</p>
+
+    <p id="threatText">Press yes or I will call you <b>Sheena 😈</b></p>
+
+    <button id="noBtn" onclick="pressedNo()">No 🥺</button>
+    <button id="finalYesBtn" onclick="pressedYes()">Yes 🥰</button>
+  </div>
+</div>
+
+<script>
+let bgIndex=0;
+let bgs=[
+  "linear-gradient(to bottom,#ff758c,#ff7eb3)",
+  "linear-gradient(to bottom,#ff9a9e,#fad0c4)",
+  "linear-gradient(to bottom,#a18cd1,#fbc2eb)",
+  "linear-gradient(to bottom,#fbc2eb,#a6c1ee)"
+];
+
+function changeBg(){
+  document.body.style.background=bgs[bgIndex % bgs.length];
+  bgIndex++;
+}
+
+function playMusic(){
+  const music = document.getElementById("bgMusic");
+
+  music.volume = 0.8;
+  music.loop = true;
+
+  music.play().then(() => {
+    console.log("Music started");
+  }).catch(err => {
+    console.log("Music blocked:", err);
+  });
+}
+
+
+function openHeart(){
+  changeBg();
+  message("❤️ My heart chose you long ago ❤️");
+}
+
+function whyLove(){
+  changeBg();
+  message("😊 Because you make my world brighter 💕");
+}
+
+function openThink(){
+  changeBg();
+  document.getElementById("thinkPage").style.display="flex";
+}
+
+function backFromThink(){
+  document.getElementById("thinkPage").style.display="none";
+  document.getElementById("yesBtn").classList.add("highlight");
+  message("😊 Follow your heart 💖");
+}
+
+function openFinal(){
+  changeBg();
+  document.getElementById("finalPage").style.display="flex";
+}
+
+function pressedNo(){
+  document.getElementById("finalPage").classList.add("darkAll");
+  document.getElementById("noBtn").style.display="none";
+  document.getElementById("threatText").style.display="block";
+  document.getElementById("finalYesBtn").classList.add("highlight");
+}
+
+function pressedYes(){
+  document.getElementById("finalBox").innerHTML =
+    "<h2>MWAHHHH BBY🥰🥰😚😚</h2><p>I love you forever 🥹💖</p>";
+  rainLove();
+}
+
+function message(t){
+  document.getElementById("message").innerHTML=t;
+}
+
+function rainLove(){
+  let icons=["🌸","🌹","❤️","💖","🌺"];
+  for(let i=0;i<45;i++){
+    let d=document.createElement("div");
+    d.className="rain";
+    d.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+    d.style.left=Math.random()*100+"vw";
+    d.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
